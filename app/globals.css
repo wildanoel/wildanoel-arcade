@@ -3,25 +3,56 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html, body { height: 100%; }
+
+/* Gradient backdrop for hero areas */
+.gradient-aurora {
+  background:
+    radial-gradient(60% 60% at 20% 20%, rgba(217, 70, 239, 0.18), transparent 60%),
+    radial-gradient(60% 60% at 80% 30%, rgba(56, 189, 248, 0.15), transparent 60%),
+    radial-gradient(60% 60% at 50% 90%, rgba(251, 191, 36, 0.12), transparent 60%);
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-}
+.font-inter      { font-family: var(--font-inter), system-ui, sans-serif; }
+.font-playfair   { font-family: var(--font-playfair), Georgia, serif; }
+.font-bebas      { font-family: var(--font-bebas), Impact, sans-serif; }
+.font-pacifico   { font-family: var(--font-pacifico), cursive; }
+.font-jetbrains  { font-family: var(--font-jetbrains), ui-monospace, monospace; }
+.font-lobster    { font-family: var(--font-lobster), cursive; }
+.font-comic      { font-family: var(--font-comic), "Comic Sans MS", cursive; }
+.font-oswald     { font-family: var(--font-oswald), Impact, sans-serif; }
+.font-merriweather { font-family: var(--font-merriweather), Georgia, serif; }
+.font-dancing    { font-family: var(--font-dancing), cursive; }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+/* Slider styling — flat dark with a glowing thumb */
+input[type="range"].slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 999px;
+  outline: none;
+}
+input[type="range"].slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f0abfc, #d946ef);
+  border: 2px solid rgba(255,255,255,0.9);
+  cursor: grab;
+  box-shadow: 0 0 0 4px rgba(217, 70, 239, 0.18);
+}
+input[type="range"].slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f0abfc, #d946ef);
+  border: 2px solid rgba(255,255,255,0.9);
+  cursor: grab;
 }
